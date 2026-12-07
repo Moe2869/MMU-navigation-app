@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#282827">
+<title>Manchester Met | Open Day Guide</title>
+<style>
+:root{
+  --blue:#00AFFF;--orange:#FA6621;--ink:#282827;--white:#FFFFFF;
+  --muted:#666765;--line:#E4E7E8;--blue-soft:#E8F7FF;--orange-soft:#FFF0E8;
+  --canvas:#F4F7F8;--radius:22px;--shadow:0 20px 60px rgba(23,35,40,.13);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--canvas);font-synthesis:none;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--canvas)}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid rgba(0,175,255,.45);outline-offset:3px}
+.prototype-bar{height:68px;padding:0 clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--white);gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.03em}
+.brand-mark{width:36px;height:36px;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.8);border-radius:50%;font-size:19px}
+.brand small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#BFC4C5;font-weight:650;margin-top:2px}
+.view-switch{display:flex;gap:5px;padding:4px;border:1px solid #50504F;border-radius:999px;background:#383837}
+.view-switch button{border:0;background:transparent;color:#D8D8D8;padding:9px 15px;border-radius:999px;font-size:12px;font-weight:750}
+.view-switch button[aria-pressed=true]{background:var(--blue);color:var(--ink)}
+.workspace{padding:28px 16px 60px}
+.workspace-label{max-width:1040px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;color:#747775;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.app-canvas{width:min(100%,1040px);min-height:660px;margin:auto;background:var(--white);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.app-canvas.mobile{width:min(100%,440px);min-height:760px;border:8px solid var(--ink);border-radius:42px}
+.app-header{display:flex;align-items:center;gap:14px;padding:22px 28px 18px;border-bottom:1px solid var(--line);background:var(--white)}
+.back-button{width:42px;height:42px;flex:0 0 42px;border:1px solid #D9E0E3;background:var(--white);color:var(--ink);border-radius:50%;display:grid;place-items:center;transition:.18s}
+.back-button:hover{background:var(--blue-soft);border-color:var(--blue);transform:translateX(-2px)}
+.back-button svg{width:19px;height:19px}
+.school-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.school-symbol{width:35px;height:35px;display:grid;place-items:center;color:var(--ink);font-size:22px}
+.school-name{font-family:Georgia,serif;font-weight:700;font-size:13px;line-height:1.03;letter-spacing:-.03em}
+.school-name span{display:block;font-weight:400}
+.header-meta{margin-left:auto;text-align:right;color:var(--muted);font-size:11px;line-height:1.4}
+.header-meta strong{display:block;color:var(--ink);font-size:12px}
+.page{padding:34px clamp(22px,5vw,58px) 48px;max-width:1000px;margin:auto}
+.mobile .page{padding:25px 22px 35px}
+.eyebrow{font-size:11px;line-height:1.35;letter-spacing:.13em;text-transform:uppercase;font-weight:850;color:#087FAE}
+.eyebrow.orange{color:#B84C1B}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(31px,5vw,46px);line-height:1.04;letter-spacing:-.055em;margin:9px 0 8px;font-weight:850}
+.mobile h1{font-size:34px}
+h2{font-size:23px;line-height:1.12;letter-spacing:-.04em;margin:0 0 10px}
+h3{font-size:17px;line-height:1.2;letter-spacing:-.025em;margin:0 0 5px}
+.lede{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 24px}
+.mobile .lede{font-size:14px;margin-bottom:20px}
+.kiosk-hero{background:var(--ink);color:var(--white);border-radius:26px;padding:35px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;overflow:hidden;position:relative}
+.kiosk-hero:after{content:"";position:absolute;width:300px;height:300px;border:44px solid rgba(0,175,255,.23);border-radius:50%;right:-90px;top:-120px}
+.kiosk-hero h1{max-width:560px;font-size:clamp(38px,5vw,56px)}
+.kiosk-hero p{max-width:480px;color:#D2D6D7;line-height:1.55;margin:0}
+.kiosk-hero .eyebrow{color:var(--blue)}
+.hero-side{position:relative;z-index:1;background:var(--blue);color:var(--ink);padding:21px;border-radius:20px}
+.hero-side .big-number{font-size:38px;font-weight:900;letter-spacing:-.06em;line-height:1}
+.hero-side p{font-size:12px;color:#16465A;margin:7px 0 0;font-weight:650}
+.section-heading{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:28px 0 14px}
+.section-heading p{font-size:12px;color:var(--muted);margin:0}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.choice-card{border:1px solid var(--line);border-radius:20px;padding:23px;background:var(--white);display:flex;flex-direction:column;min-height:200px;transition:.18s}
+.choice-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.06)}
+.choice-icon{width:44px;height:44px;border-radius:14px;background:var(--blue-soft);display:grid;place-items:center;font-size:22px;margin-bottom:17px}
+.choice-card.orange .choice-icon{background:var(--orange-soft)}
+.choice-card p{font-size:13px;line-height:1.45;color:var(--muted);margin:4px 0 18px}
+.choice-card .action-link{margin-top:auto;color:#087FAE;font-size:13px;font-weight:850}
+.choice-card.orange .action-link{color:#B84C1B}
+.button{border:0;border-radius:13px;padding:14px 19px;font-size:14px;font-weight:850;letter-spacing:-.01em;background:var(--blue);color:var(--ink);transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.button:hover{filter:brightness(.96);transform:translateY(-1px)}
+.button.orange{background:var(--orange)}
+.button.dark{background:var(--ink);color:var(--white)}
+.button.ghost{background:var(--white);border:1px solid #D6DDE0;color:var(--ink)}
+.button.full{width:100%}
+.button.small{padding:10px 13px;font-size:12px}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.notice{margin-top:18px;padding:13px 15px;background:#F7F9FA;border-radius:13px;color:var(--muted);font-size:12px;line-height:1.45}
+.content-grid{display:grid;grid-template-columns:1fr .8fr;gap:16px;align-items:start}
+.card{border:1px solid var(--line);border-radius:20px;padding:21px;background:var(--white)}
+.card.blue{background:var(--blue-soft);border-color:#CDEEFF}
+.card.orange{background:var(--orange-soft);border-color:#F9DDCC}
+.card.dark{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.card+.card{margin-top:13px}
+.card-kicker{font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#087FAE;margin-bottom:9px}
+.card.orange .card-kicker{color:#A8491B}
+.card.dark .card-kicker{color:var(--blue)}
+.card-title-row{display:flex;align-items:start;justify-content:space-between;gap:12px}
+.status-pill{white-space:nowrap;border-radius:999px;padding:7px 11px;background:var(--white);font-size:10px;font-weight:850}
+.event-time{font-size:18px;font-weight:850;letter-spacing:-.03em;margin:12px 0 3px}
+.event-place{font-size:13px;color:var(--muted);line-height:1.4;margin-bottom:15px}
+.card.dark .event-place{color:#C4C9CA}
+.meta-line{font-size:12px;color:var(--muted);line-height:1.5}
+.card p{font-size:13px;line-height:1.5;color:var(--muted);margin:7px 0 14px}
+.card.dark p{color:#D3D7D8}
+.stat-line{display:flex;align-items:baseline;gap:9px;margin:8px 0}
+.stat-line strong{font-size:32px;letter-spacing:-.05em}
+.stat-line span{font-size:12px;color:var(--muted)}
+.divider{height:1px;background:var(--line);margin:15px 0}
+.form-card{border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:18px}
+.field-label{font-size:12px;font-weight:850;margin-bottom:8px;display:block}
+.select-wrap{position:relative}
+.multi-trigger{width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--white);border:1.5px solid #C8D1D5;border-radius:13px;padding:12px 15px;color:var(--ink)}
+.multi-trigger:hover,.multi-trigger[aria-expanded=true]{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,175,255,.1)}
+.trigger-main{min-width:0}
+.trigger-main strong{display:block;font-size:14px}
+.trigger-main small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.chevron{font-size:18px;transition:transform .18s}
+.multi-trigger[aria-expanded=true] .chevron{transform:rotate(180deg)}
+.dropdown{display:none;position:absolute;z-index:20;top:calc(100% + 8px);left:0;right:0;background:var(--white);border:1px solid #D7E0E4;border-radius:16px;box-shadow:0 18px 45px rgba(20,35,42,.16);padding:12px;max-height:330px;overflow:auto}
+.dropdown.open{display:block}
+.dropdown-search{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13px;margin-bottom:8px}
+.option{display:flex;align-items:center;gap:11px;padding:11px 9px;border-radius:11px;cursor:pointer}
+.option:hover{background:#F5FAFC}
+.option input{accent-color:var(--blue);width:17px;height:17px;flex:0 0 auto}
+.option-copy{min-width:0;flex:1}
+.option-copy strong{font-size:12px;display:block}
+.option-copy small{font-size:10px;color:var(--muted);display:block;margin-top:3px}
+.option-time{font-size:10px;color:var(--muted);white-space:nowrap}
+.selected-area{margin-top:15px}
+.selected-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:850}
+.selected-count{background:var(--blue-soft);color:#075F83;border-radius:999px;padding:5px 9px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;background:#F1F7FA;border:1px solid #DCEBF1;border-radius:999px;font-size:10px;font-weight:750}
+.chip button{border:0;background:transparent;padding:0;color:#47545A;font-size:14px;line-height:1}
+.empty-selection{font-size:12px;color:var(--muted);margin-top:8px}
+.schedule-list{margin-top:20px}
+.schedule-item{display:grid;grid-template-columns:70px 18px 1fr;gap:10px;position:relative;padding-bottom:19px}
+.schedule-item:not(:last-child):after{content:"";position:absolute;left:78px;top:19px;bottom:0;width:1px;background:#CFE7F2}
+.schedule-clock{font-size:11px;font-weight:850;padding-top:2px}
+.timeline-dot{width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:4px;z-index:1;box-shadow:0 0 0 4px var(--blue-soft)}
+.schedule-copy{background:#F7F9FA;border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.schedule-copy strong{font-size:13px;display:block}
+.schedule-copy small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.map-panel{height:370px;border:1px solid #DDE4E7;border-radius:20px;overflow:hidden;background:#F2F7F5;position:relative}
+.map-panel svg{width:100%;height:100%;display:block}
+.map-key{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:12px}
+.map-key span{display:flex;align-items:center;gap:6px}
+.map-key i{width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block}
+.map-key .orange-dot{background:var(--orange)}
+.map-note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.45}
+.transfer-box{border:1px dashed #9CCFE5;border-radius:20px;padding:22px;background:var(--blue-soft);display:flex;gap:20px;align-items:center;justify-content:space-between;margin-top:20px}
+.qr-placeholder{width:128px;height:128px;flex:0 0 128px;background:var(--white);border-radius:12px;padding:10px}
+.qr-placeholder svg{width:100%;height:100%}
+.transfer-code{font-size:28px;font-weight:900;letter-spacing:.18em;margin:6px 0}
+.code-label{font-size:10px;color:var(--muted);font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.field{width:100%;border:1px solid #CCD5D8;border-radius:12px;padding:13px;font-size:14px;background:var(--white);color:var(--ink)}
+.footer-note{margin-top:18px;color:#777C7C;font-size:10px;line-height:1.45}
+.kiosk-filter{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.filter-pill{border:1px solid #DCE2E4;background:var(--white);padding:9px 13px;border-radius:999px;font-size:11px;font-weight:750;color:#4D5253}
+.filter-pill.active{background:var(--blue);border-color:var(--blue);color:var(--ink)}
+.mobile .header-meta{display:none}
+.mobile .app-header{padding:16px 15px 14px}
+.mobile .school-symbol{width:31px;height:31px}
+.mobile .school-name{font-size:12px}
+.mobile .back-button{width:38px;height:38px;flex-basis:38px}
+.mobile .transfer-box{padding:15px;gap:10px;align-items:start;flex-direction:column-reverse}
+.mobile .qr-placeholder{width:108px;height:108px;flex-basis:108px}
+.mobile .content-grid{grid-template-columns:1fr}
+.mobile .choice-grid{grid-template-columns:1fr}
+.mobile .choice-card{min-height:170px}
+.mobile .kiosk-hero{grid-template-columns:1fr;padding:25px}
+.mobile .hero-side{max-width:180px}
+.mobile .page>.action-row{position:relative}
+.mobile .section-heading{align-items:start;flex-direction:column;gap:5px}
+.mobile .map-panel{height:300px}
+.mobile .schedule-item{grid-template-columns:55px 14px 1fr;gap:8px}
+.mobile .schedule-item:not(:last-child):after{left:62px}
+.mobile .option{padding:10px 6px}
+.mobile .option-time{display:none}
+@media(max-width:680px){
+ .prototype-bar{height:60px;padding:0 14px}.brand{font-size:13px}.brand-mark{width:30px;height:30px}
+ .view-switch button{padding:8px 10px;font-size:10px}
+ .workspace{padding:14px 8px 35px}.workspace-label{padding:0 5px;font-size:9px}
+ .app-canvas{border-radius:20px;min-height:720px}.app-canvas.mobile{border-width:5px;border-radius:32px}
+ .app-header{padding:15px 14px}.page{padding:25px 17px 35px}
+ .choice-grid{grid-template-columns:1fr}.content-grid{grid-template-columns:1fr}
+ .kiosk-hero{grid-template-columns:1fr;padding:25px}.hero-side{max-width:180px}
+ .transfer-box{flex-direction:column-reverse;align-items:flex-start}
+ .section-heading{align-items:flex-start;flex-direction:column;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="prototype-bar">
+  <div class="brand"><div class="brand-mark">M</div><div>Open Day Guide<small>Manchester Metropolitan University</small></div></div>
+  <div class="view-switch" aria-label="Choose prototype view">
+    <button id="kioskMode" aria-pressed="true">Kiosk display</button>
+    <button id="mobileMode" aria-pressed="false">Mobile preview</button>
+  </div>
+</header>
+<div class="workspace">
+  <div class="workspace-label"><span id="viewLabel">Kiosk experience</span><span>Interactive prototype · Demonstration data</span></div>
+  <main id="app" class="app-canvas" aria-live="polite"></main>
+</div>
+<script>
+(function(){
+"use strict";
+var app=document.getElementById("app");
+var state={mode:"kiosk",screen:"kiosk-home",stack:[],selected:[],search:"",filter:"All",reminder:false,code:"",showDropdown:false};
+var activities=[
+ {id:"ux",title:"Web & UX Design course talk",group:"Course talks",time:"3:00 pm",place:"SODA — School of Digital Arts",duration:60,desc:"Meet the course team and explore the subject."},
+ {id:"campus",title:"Campus tour",group:"Tours",time:"11:30 am",place:"Meet at All Saints Park",duration:45,desc:"Get to know the main campus."},
+ {id:"accom",title:"Accommodation tour",group:"Tours",time:"1:30 pm",place:"Birley halls",duration:30,desc:"See student rooms and shared spaces."},
+ {id:"union",title:"Students’ Union café",group:"Student life",time:"Flexible",place:"Students’ Union",duration:30,desc:"Take a break and explore student life."},
+ {id:"business",title:"Business and management showcase",group:"Course talks",time:"12:00 pm",place:"Business School",duration:45,desc:"Discover courses and student projects."},
+ {id:"computing",title:"Computing and digital technology",group:"Course talks",time:"1:00 pm",place:"John Dalton Building",duration:45,desc:"Explore computing, software and technology."},
+ {id:"library",title:"Library and study spaces",group:"Campus life",time:"2:00 pm",place:"All Saints Library",duration:25,desc:"Find study spaces and learning support."},
+ {id:"support",title:"Student support drop-in",group:"Support",time:"11:00 am",place:"Student Hub",duration:20,desc:"Ask about wellbeing, money and student support."},
+ {id:"societies",title:"Societies and sports fair",group:"Student life",time:"12:30 pm",place:"Students’ Union",duration:35,desc:"Find communities, clubs and activities."},
+ {id:"portfolio",title:"Creative portfolio workshop",group:"Workshops",time:"2:15 pm",place:"Chatham Building",duration:40,desc:"A practical introduction to creative portfolios."},
+ {id:"media",title:"Media and communications showcase",group:"Course talks",time:"11:45 am",place:"Righton Building",duration:45,desc:"Explore media, journalism and communications."},
+ {id:"food",title:"Food and refreshment break",group:"Campus life",time:"Flexible",place:"Café options around campus",duration:30,desc:"Pause for a drink or something to eat."}
+];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function icon(name){
+ var paths={back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',arrow:'<path d="M5 12h14m-7-7 7 7-7 7"/>',pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',check:'<path d="m5 12 4 4L19 6"/>'};
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.arrow)+'</svg>';
+}
+function header(title){
+ return '<header class="app-header"><button class="back-button" id="backButton" aria-label="Go back">'+icon("back")+'</button><div class="school-brand"><div class="school-symbol" aria-hidden="true">✿</div><div class="school-name">Manchester<br>Metropolitan<span>University</span></div></div><div class="header-meta"><strong>OPEN DAY</strong>Saturday · 10:00 am–4:00 pm</div></header>';
+}
+function shell(content){
+ app.className="app-canvas"+(state.mode==="mobile"?" mobile":"");
+ app.innerHTML=header()+content;
+ var back=document.getElementById("backButton");
+ back.addEventListener("click",goBack);
+}
+function setScreen(next){
+ state.stack.push(state.screen);state.screen=next;render();
+}
+function goBack(){
+ if(state.stack.length){state.screen=state.stack.pop()}
+ else{state.screen=state.mode==="kiosk"?"kiosk-home":"mobile-home"}
+ render();
+}
+function mobileHome(){
+ shell('<section class="page"><div class="eyebrow">YOUR OPEN DAY, IN ONE PLACE</div><h1>Welcome to<br>Manchester Met.</h1><p class="lede">Choose how you want to plan your visit.</p><div class="choice-grid"><button class="choice-card" id="hasBooking" style="text-align:left"><span class="choice-icon">▣</span><h3>I have a pre-booked itinerary</h3><p>Open your schedule, get directions and keep track of your next session.</p><span class="action-link">View my itinerary '+icon("arrow")+'</span></button><button class="choice-card orange" id="newPlan" style="text-align:left"><span class="choice-icon">✳</span><h3>I'm planning my day</h3><p>Choose the activities you’re interested in and build a visit around them.</p><span class="action-link">Plan my Open Day '+icon("arrow")+'</span></button></div><div class="notice">You can change your plans at any time during your visit.</div></section>');
+ document.getElementById("hasBooking").onclick=function(){setScreen("prebook-home")};
+ document.getElementById("newPlan").onclick=function(){setScreen("new-visitor")};
+}
+function kioskHome(){
+ shell('<section class="page"><div class="kiosk-hero"><div><div class="eyebrow">MANCHESTER MET · OPEN DAY</div><h1>Make the most of your day.</h1><p>Find your way around campus, explore activities and build a schedule that works for you.</p></div><div class="hero-side"><div class="big-number">01</div><p>Plan a day that feels like yours.</p></div></div><div class="section-heading"><div><div class="eyebrow">GET STARTED</div><h2>How can we help?</h2></div><p>Choose an option to continue</p></div><div class="choice-grid"><button class="choice-card" id="kioskPlan" style="text-align:left"><span class="choice-icon">✳</span><h3>Create a personal schedule</h3><p>Browse talks, tours and activities, then choose what you’d like to attend.</p><span class="action-link">Build my schedule '+icon("arrow")+'</span></button><button class="choice-card orange" id="kioskTransfer" style="text-align:left"><span class="choice-icon">▦</span><h3>Continue on my phone</h3><p>Already planned your visit? Transfer your itinerary to your mobile.</p><span class="action-link">Transfer my itinerary '+icon("arrow")+'</span></button></div><div class="notice">Need a hand? Visit the welcome desk for help planning your day.</div></section>');
+ document.getElementById("kioskPlan").onclick=function(){setScreen("kiosk-builder")};
+ document.getElementById("kioskTransfer").onclick=function(){setScreen("transfer")};
+}
+function prebookHome(){
+ shell('<section class="page"><div class="eyebrow">YOUR OPEN DAY · SATURDAY</div><h1>Hi, Alex.</h1><p class="lede">Your personalised guide around campus.</p><div class="card blue"><div class="card-kicker">ALEX’S PRE-BOOKED ITINERARY</div><div class="card-title-row"><h2>Web & UX Design course talk</h2><span class="status-pill">Booked</span></div><div class="event-time">3:00–4:00 pm</div><div class="event-place">SODA — School of Digital Arts</div><button class="button full" id="prebookRoute">View route to SODA '+icon("arrow")+'</button></div><div class="card orange"><div class="card-kicker">✦ FREE TIME · 1:00–3:00 PM</div><h2>Explore before your talk.</h2><p>There’s time for an accommodation tour at Birley Halls.</p><button class="button orange full" id="suggested">See suggested activities '+icon("arrow")+'</button></div><div class="card"><div class="card-kicker">TIMELY GUIDANCE</div><h2>Leave at 2:35 pm</h2><p>Allow 20 minutes to reach SODA, plus a 5-minute buffer.</p><button class="button ghost full" id="reminder">'+(state.reminder?"Reminder set ✓":"Set departure reminder")+'</button></div><div class="footer-note">Example itinerary and travel times are simulated for this prototype.</div></section>');
+ document.getElementById("prebookRoute").onclick=function(){state.routeTarget="SODA";setScreen("map")};
+ document.getElementById("suggested").onclick=function(){state.selected=["accom"];setScreen("schedule")};
+ document.getElementById("reminder").onclick=function(){state.reminder=!state.reminder;render()};
+}
+function dropdownMarkup(){
+ var selected=state.selected.map(function(id){return activities.find(function(a){return a.id===id})}).filter(Boolean);
+ var triggerText=selected.length?selected.length+" activities selected":"Choose activities";
+ var options=activities.filter(function(a){return (state.filter==="All"||a.group===state.filter)&&(!state.search||a.title.toLowerCase().includes(state.search.toLowerCase())||a.group.toLowerCase().includes(state.search.toLowerCase()))});
+ return '<div class="form-card"><label class="field-label" for="activityToggle">WHAT WOULD YOU LIKE TO DO?</label><div class="select-wrap"><button type="button" class="multi-trigger" id="activityToggle" aria-expanded="'+state.showDropdown+'"><span class="trigger-main"><strong>'+triggerText+'</strong><small>Choose as many as you like</small></span><span class="chevron">⌄</span></button><div class="dropdown '+(state.showDropdown?"open":"")+'" id="activityDropdown"><input class="dropdown-search" id="activitySearch" type="search" placeholder="Search activities..." value="'+esc(state.search)+'" aria-label="Search activities"><div class="kiosk-filter">'+["All","Course talks","Tours","Student life","Campus life","Support","Workshops"].map(function(f){return '<button class="filter-pill '+(state.filter===f?"active":"")+'" data-filter="'+esc(f)+'">'+esc(f)+'</button>'}).join("")+'</div><div id="activityOptions">'+options.map(function(a){return '<label class="option"><input type="checkbox" data-activity="'+a.id+'" '+(state.selected.includes(a.id)?"checked":"")+'><span class="option-copy"><strong>'+esc(a.title)+'</strong><small>'+esc(a.group)+' · '+esc(a.place)+'</small></span><span class="option-time">'+esc(a.time)+'</span></label>'}).join("")+'</div></div></div><div class="selected-area"><div class="selected-top"><span>YOUR SELECTION</span><span class="selected-count">'+selected.length+' selected</span></div><div class="chips">'+(selected.length?selected.map(function(a){return '<span class="chip">'+esc(a.title)+' <button type="button" data-remove="'+a.id+'" aria-label="Remove '+esc(a.title)+'">×</button></span>'}).join(""):'<span class="empty-selection">Your chosen activities will appear here.</span>')+'</div></div></div>';
+}
+function newVisitor(){
+ shell('<section class="page"><div class="eyebrow">NEW VISITOR · BUILD YOUR DAY</div><h1>Plan your Open Day.</h1><p class="lede">Choose the experiences you want to fit in.</p><div class="card blue"><div class="card-kicker">YOUR VISIT</div><div class="stat-line"><strong>10:00–4:00</strong><span>Open Day hours</span></div><div class="meta-line">Manchester campus · Saturday</div></div>'+dropdownMarkup()+'<div class="action-row"><button class="button orange full" id="createSchedule">Create my schedule '+icon("arrow")+'</button></div><div class="footer-note">Activity times are examples for this prototype, not confirmed bookings.</div></section>');
+ document.getElementById("activityToggle").onclick=function(){state.showDropdown=!state.showDropdown;render()};
+ var search=document.getElementById("activitySearch");if(search)search.addEventListener("input",function(e){state.search=e.target.value;var pos=e.target.selectionStart;render();var n=document.getElementById("activitySearch");n.focus();n.setSelectionRange(pos,pos)});
+ document.querySelectorAll("[data-filter]").forEach(function(b){b.onclick=function(){state.filter=b.dataset.filter;render()}});
+ document.querySelectorAll("[data-activity]").forEach(function(c){c.onchange=function(){var id=c.dataset.activity;if(c.checked&&!state.selected.includes(id))state.selected.push(id);if(!c.checked)state.selected=state.selected.filter(function(x){return x!==id});render();state.showDropdown=true;render()}});
+ document.querySelectorAll("[data-remove]").forEach(function(b){b.onclick=function(){state.selected=state.selected.filter(function(x){return x!==b.dataset.remove});render()}});
+ document.getElementById("createSchedule").onclick=function(){if(!state.selected.length){alert("Choose at least one activity to build your schedule.");return}state.showDropdown=false;setScreen("schedule")};
+}
+function getActivity(id){return activities.find(function(a){return a.id===id})}
+function schedule(){
+ var chosen=state.selected.map(getActivity).filter(Boolean);
+ shell('<section class="page"><div class="eyebrow">YOUR OPEN DAY · PERSONAL PLAN</div><h1>Your schedule.</h1><p class="lede">'+chosen.length+' activities selected · You can change this plan at any time.</p><div class="card blue"><div class="card-kicker">YOUR DAY AT A GLANCE</div><div class="stat-line"><strong>'+chosen.length+'</strong><span>activities in your plan</span></div><div class="meta-line">Manchester campus · Saturday</div></div><div class="schedule-list">'+chosen.map(function(a,i){return '<div class="schedule-item"><div class="schedule-clock">'+esc(a.time)+'</div><div class="timeline-dot"></div><div class="schedule-copy"><strong>'+esc(a.title)+'</strong><small>'+esc(a.duration+" min")+" · "+esc(a.place)+'</small></div></div>'}).join("")+'</div><div class="action-row"><button class="button full" id="scheduleMap">View campus map '+icon("arrow")+'</button><button class="button ghost full" id="editPlan">Edit activities</button><button class="button orange full" id="sendPhone">Transfer to my phone</button></div></section>');
+ document.getElementById("scheduleMap").onclick=function(){setScreen("map")};
+ document.getElementById("editPlan").onclick=function(){setScreen(state.mode==="kiosk"?"kiosk-builder":"new-visitor")};
+ document.getElementById("sendPhone").onclick=function(){setScreen("transfer")};
+}
+function map(){
+ var target=state.routeTarget||"your next activity";
+ shell('<section class="page"><div class="eyebrow">CAMPUS WAYFINDING</div><h1>Find your way.</h1><p class="lede">A simple guide to the main Open Day locations.</p><div class="card blue" style="margin-bottom:15px"><div class="card-kicker">YOUR DESTINATION</div><div class="card-title-row"><h2>'+esc(target==="SODA"?"School of Digital Arts":target)+'</h2><span class="status-pill">Route guide</span></div><div class="meta-line">Main campus · Manchester</div></div><div class="map-panel"><svg viewBox="0 0 720 420" role="img" aria-label="Illustrative campus map showing main campus buildings and walking route"><rect width="720" height="420" fill="#EFF5F1"/><path d="M-20 300 C130 260 200 340 330 270 S560 200 750 260" stroke="#DCE4E2" stroke-width="48" fill="none"/><path d="M-20 300 C130 260 200 340 330 270 S560 200 750 260" stroke="#FFF" stroke-width="37" fill="none"/><path d="M130 -10 L200 440 M520 -10 L450 440" stroke="#FFF" stroke-width="30"/><path d="M130 -10 L200 440 M520 -10 L450 440" stroke="#DCE4E2" stroke-width="2" fill="none"/><path d="M160 315 L265 245 L390 230 L495 120" stroke="#00AFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 1" fill="none"/><rect x="54" y="66" width="135" height="76" rx="12" fill="#D4E2E7"/><rect x="242" y="58" width="140" height="82" rx="12" fill="#D4E2E7"/><rect x="420" y="45" width="150" height="90" rx="12" fill="#D4E2E7"/><rect x="560" y="180" width="110" height="74" rx="12" fill="#D4E2E7"/><rect x="250" y="305" width="135" height="66" rx="12" fill="#D4E2E7"/><text x="121" y="98" font-size="13" text-anchor="middle" fill="#282827" font-weight="700">Library</text><text x="312" y="94" font-size="13" text-anchor="middle" fill="#282827" font-weight="700">Student Hub</text><text x="495" y="88" font-size="13" text-anchor="middle" fill="#282827" font-weight="700">SODA</text><text x="615" y="222" font-size="13" text-anchor="middle" fill="#282827" font-weight="700">Business</text><text x="317" y="344" font-size="13" text-anchor="middle" fill="#282827" font-weight="700">Students’ Union</text><circle cx="160" cy="315" r="14" fill="#FA6621" stroke="#FFF" stroke-width="5"/><circle cx="495" cy="120" r="14" fill="#00AFFF" stroke="#FFF" stroke-width="5"/><text x="160" y="285" text-anchor="middle" font-size="11" fill="#282827" font-weight="800">YOU ARE HERE</text><text x="495" y="157" text-anchor="middle" font-size="11" fill="#282827" font-weight="800">DESTINATION</text></svg></div><div class="map-key"><span><i class="orange-dot"></i> You are here</span><span><i></i> Destination</span><span>— Walking route</span></div><p class="map-note">Illustrative map for the prototype. A live version would use your current position and verified accessible routes.</p><div class="action-row"><button class="button ghost full" id="mapSchedule">Back to schedule</button></div></section>');
+ document.getElementById("mapSchedule").onclick=goBack;
+}
+function transfer(){
+ if(!state.code)state.code=String(Math.floor(100000+Math.random()*900000));
+ shell('<section class="page"><div class="eyebrow">TAKE YOUR PLAN WITH YOU</div><h1>Continue on your phone.</h1><p class="lede">Transfer your itinerary from the kiosk to your mobile device.</p><div class="transfer-box"><div><div class="code-label">YOUR TRANSFER CODE</div><div class="transfer-code">'+state.code+'</div><div class="meta-line">Enter this code in the mobile experience.</div></div><div class="qr-placeholder" aria-label="Decorative QR-style demo graphic"><svg viewBox="0 0 100 100" shape-rendering="crispEdges"><rect width="100" height="100" fill="#fff"/>'+qrPattern()+'</svg></div></div><div class="card" style="margin-top:16px"><div class="card-kicker">ON YOUR PHONE</div><h2>Enter your 6-digit code</h2><div class="action-row"><input class="field" id="codeEntry" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Six digit transfer code"><button class="button" id="enterCode">Continue</button></div><div class="footer-note">Demo only: this code illustrates the transfer journey and does not connect to a live booking.</div></div></section>');
+ document.getElementById("enterCode").onclick=function(){var v=document.getElementById("codeEntry").value;if(v===state.code){state.mode="mobile";document.getElementById("mobileMode").setAttribute("aria-pressed","true");document.getElementById("kioskMode").setAttribute("aria-pressed","false");state.stack=[];state.screen="prebook-home";render()}else{alert("That code doesn't match. Try the code shown above.")}};
+}
+function qrPattern(){
+ var cells="";
+ for(var y=0;y<21;y++){for(var x=0;x<21;x++){var finder=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);var dark=finder?((x%6===0)||(y%6===0)||(x%6>1&&x%6<5&&y%6>1&&y%6<5)):((x*7+y*11+x*y)%5<2);if(dark)cells+='<rect x="'+(x*4.4+3)+'" y="'+(y*4.4+3)+'" width="4.4" height="4.4" fill="#282827"/>'}}
+ return cells;
+}
+function kioskBuilder(){
+ state.mode="kiosk";
+ shell('<section class="page"><div class="eyebrow">BUILD YOUR OPEN DAY</div><h1>Choose what interests you.</h1><p class="lede">Select multiple activities to create a personal schedule.</p>'+dropdownMarkup()+'<div class="action-row"><button class="button orange full" id="kioskCreate">Create my schedule '+icon("arrow")+'</button></div></section>');
+ document.getElementById("activityToggle").onclick=function(){state.showDropdown=!state.showDropdown;render()};
+ var search=document.getElementById("activitySearch");if(search)search.addEventListener("input",function(e){state.search=e.target.value;render();var n=document.getElementById("activitySearch");n.focus();n.setSelectionRange(state.search.length,state.search.length)});
+ document.querySelectorAll("[data-filter]").forEach(function(b){b.onclick=function(){state.filter=b.dataset.filter;render()}});
+ document.querySelectorAll("[data-activity]").forEach(function(c){c.onchange=function(){var id=c.dataset.activity;if(c.checked&&!state.selected.includes(id))state.selected.push(id);if(!c.checked)state.selected=state.selected.filter(function(x){return x!==id});state.showDropdown=true;render()}});
+ document.querySelectorAll("[data-remove]").forEach(function(b){b.onclick=function(){state.selected=state.selected.filter(function(x){return x!==b.dataset.remove});render()}});
+ document.getElementById("kioskCreate").onclick=function(){if(!state.selected.length){alert("Choose at least one activity to build your schedule.");return}state.showDropdown=false;setScreen("schedule")};
+}
+function render(){
+ document.getElementById("kioskMode").setAttribute("aria-pressed",state.mode==="kiosk"?"true":"false");
+ document.getElementById("mobileMode").setAttribute("aria-pressed",state.mode==="mobile"?"true":"false");
+ document.getElementById("viewLabel").textContent=state.mode==="kiosk"?"Kiosk experience":"Mobile experience";
+ switch(state.screen){
+  case "kiosk-home":kioskHome();break;
+  case "mobile-home":mobileHome();break;
+  case "prebook-home":prebookHome();break;
+  case "new-visitor":newVisitor();break;
+  case "kiosk-builder":kioskBuilder();break;
+  case "schedule":schedule();break;
+  case "map":map();break;
+  case "transfer":transfer();break;
+  default:kioskHome();
+ }
+}
+document.getElementById("kioskMode").onclick=function(){state.mode="kiosk";state.stack=[];state.screen="kiosk-home";render()};
+document.getElementById("mobileMode").onclick=function(){state.mode="mobile";state.stack=[];state.screen="mobile-home";render()};
+render();
+})();
+</script>
+</body>
+</html>
