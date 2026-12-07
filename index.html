@@ -242,15 +242,17 @@ function mobileHome(){
  document.getElementById("newPlan").onclick=function(){setScreen("new-visitor")};
 }
 function kioskHome(){
- shell('<section class="page"><div class="kiosk-hero"><div><div class="eyebrow">MANCHESTER MET · OPEN DAY</div><h1>Make the most of your day.</h1><p>Find your way around campus, explore activities and build a schedule that works for you.</p></div><div class="hero-side"><div class="big-number">01</div><p>Plan a day that feels like yours.</p></div></div><div class="section-heading"><div><div class="eyebrow">GET STARTED</div><h2>How can we help?</h2></div><p>Choose an option to continue</p></div><div class="choice-grid"><button class="choice-card" id="kioskPlan" style="text-align:left"><span class="choice-icon">✳</span><h3>Create a personal schedule</h3><p>Browse talks, tours and activities, then choose what you’d like to attend.</p><span class="action-link">Build my schedule '+icon("arrow")+'</span></button><button class="choice-card orange" id="kioskTransfer" style="text-align:left"><span class="choice-icon">▦</span><h3>Continue on my phone</h3><p>Already planned your visit? Transfer your itinerary to your mobile.</p><span class="action-link">Transfer my itinerary '+icon("arrow")+'</span></button></div><div class="notice">Need a hand? Visit the welcome desk for help planning your day.</div></section>');
+ shell('<section class="page"><div class="kiosk-hero"><div><div class="eyebrow">MANCHESTER MET · OPEN DAY</div><h1>Make the most of your day.</h1><p>Find your way around campus, explore activities and build a schedule that works for you.</p></div><div class="hero-side"><div class="big-number">01</div><p>Plan a day that feels like yours.</p></div></div><div class="section-heading"><div><div class="eyebrow">GET STARTED</div><h2>How can we help?</h2></div><p>Choose an option to continue</p></div><div class="choice-grid"><button class="choice-card" id="kioskPlan" style="text-align:left"><span class="choice-icon">✳</span><h3>Create a personal schedule</h3><p>Browse talks, tours and activities, then choose what you’d like to attend.</p><span class="action-link">Build my schedule '+icon("arrow")+'</span></button><button class="choice-card orange" id="kioskImport" style="text-align:left"><span class="choice-icon">⌁</span><h3>Use a schedule from my phone</h3><p>Enter the short code shown on your phone. No camera or QR scan needed.</p><span class="action-link">Enter phone code '+icon("arrow")+'</span></button><button class="choice-card" id="kioskTransfer" style="text-align:left"><span class="choice-icon">▦</span><h3>Send a kiosk plan to my phone</h3><p>Transfer a schedule you create here to your mobile device.</p><span class="action-link">Transfer to phone '+icon("arrow")+'</span></button></div><div class="notice">Need a hand? Visit the welcome desk for help planning your day.</div></section>');
  document.getElementById("kioskPlan").onclick=function(){setScreen("kiosk-builder")};
+ document.getElementById("kioskImport").onclick=function(){setScreen("phone-import")};
  document.getElementById("kioskTransfer").onclick=function(){setScreen("transfer")};
 }
 function prebookHome(){
- shell('<section class="page"><div class="eyebrow">YOUR OPEN DAY · SATURDAY</div><h1>Hi, Alex.</h1><p class="lede">Your personalised guide around campus.</p><div class="card blue"><div class="card-kicker">ALEX’S PRE-BOOKED ITINERARY</div><div class="card-title-row"><h2>Web & UX Design course talk</h2><span class="status-pill">Booked</span></div><div class="event-time">3:00–4:00 pm</div><div class="event-place">SODA — School of Digital Arts</div><button class="button full" id="prebookRoute">View route to SODA '+icon("arrow")+'</button></div><div class="card orange"><div class="card-kicker">✦ FREE TIME · 1:00–3:00 PM</div><h2>Explore before your talk.</h2><p>There’s time for an accommodation tour at Birley Halls.</p><button class="button orange full" id="suggested">See suggested activities '+icon("arrow")+'</button></div><div class="card"><div class="card-kicker">TIMELY GUIDANCE</div><h2>Leave at 2:35 pm</h2><p>Allow 20 minutes to reach SODA, plus a 5-minute buffer.</p><button class="button ghost full" id="reminder">'+(state.reminder?"Reminder set ✓":"Set departure reminder")+'</button></div><div class="footer-note">Example itinerary and travel times are simulated for this prototype.</div></section>');
+ shell('<section class="page"><div class="eyebrow">YOUR OPEN DAY · SATURDAY</div><h1>Hi, Alex.</h1><p class="lede">Your personalised guide around campus.</p><div class="card blue"><div class="card-kicker">ALEX’S PRE-BOOKED ITINERARY</div><div class="card-title-row"><h2>Web & UX Design course talk</h2><span class="status-pill">Booked</span></div><div class="event-time">3:00–4:00 pm</div><div class="event-place">SODA — School of Digital Arts</div><button class="button full" id="prebookRoute">View route to SODA '+icon("arrow")+'</button></div><div class="card orange"><div class="card-kicker">✦ FREE TIME · 1:00–3:00 PM</div><h2>Explore before your talk.</h2><p>There’s time for an accommodation tour at Birley Halls.</p><button class="button orange full" id="suggested">See suggested activities '+icon("arrow")+'</button></div><div class="card"><div class="card-kicker">TIMELY GUIDANCE</div><h2>Leave at 2:35 pm</h2><p>Allow 20 minutes to reach SODA, plus a 5-minute buffer.</p><button class="button ghost full" id="reminder">'+(state.reminder?"Reminder set ✓":"Set departure reminder")+'</button><div style="height:9px"></div><button class="button full" id="phoneCode">Show code for campus kiosk</button></div><div class="footer-note">Example itinerary and travel times are simulated for this prototype.</div></section>');
  document.getElementById("prebookRoute").onclick=function(){state.routeTarget="SODA";setScreen("map")};
  document.getElementById("suggested").onclick=function(){state.selected=["accom"];setScreen("schedule")};
  document.getElementById("reminder").onclick=function(){state.reminder=!state.reminder;render()};
+ document.getElementById("phoneCode").onclick=function(){setScreen("phone-code")};
 }
 function dropdownMarkup(){
  var selected=state.selected.map(function(id){return activities.find(function(a){return a.id===id})}).filter(Boolean);
@@ -270,10 +272,10 @@ function newVisitor(){
 function getActivity(id){return activities.find(function(a){return a.id===id})}
 function schedule(){
  var chosen=state.selected.map(getActivity).filter(Boolean);
- shell('<section class="page"><div class="eyebrow">YOUR OPEN DAY · PERSONAL PLAN</div><h1>Your schedule.</h1><p class="lede">'+chosen.length+' activities selected · You can change this plan at any time.</p><div class="card blue"><div class="card-kicker">YOUR DAY AT A GLANCE</div><div class="stat-line"><strong>'+chosen.length+'</strong><span>activities in your plan</span></div><div class="meta-line">Manchester campus · Saturday</div></div><div class="schedule-list">'+chosen.map(function(a,i){return '<div class="schedule-item"><div class="schedule-clock">'+esc(a.time)+'</div><div class="timeline-dot"></div><div class="schedule-copy"><strong>'+esc(a.title)+'</strong><small>'+esc(a.duration+" min")+" · "+esc(a.place)+'</small></div></div>'}).join("")+'</div><div class="action-row"><button class="button full" id="scheduleMap">View campus map '+icon("arrow")+'</button><button class="button ghost full" id="editPlan">Edit activities</button><button class="button orange full" id="sendPhone">Transfer to my phone</button></div></section>');
+ shell('<section class="page"><div class="eyebrow">YOUR OPEN DAY · PERSONAL PLAN</div><h1>Your schedule.</h1><p class="lede">'+chosen.length+' activities selected · You can change this plan at any time.</p><div class="card blue"><div class="card-kicker">YOUR DAY AT A GLANCE</div><div class="stat-line"><strong>'+chosen.length+'</strong><span>activities in your plan</span></div><div class="meta-line">Manchester campus · Saturday</div></div><div class="schedule-list">'+chosen.map(function(a,i){return '<div class="schedule-item"><div class="schedule-clock">'+esc(a.time)+'</div><div class="timeline-dot"></div><div class="schedule-copy"><strong>'+esc(a.title)+'</strong><small>'+esc(a.duration+" min")+" · "+esc(a.place)+'</small></div></div>'}).join("")+'</div><div class="action-row"><button class="button full" id="scheduleMap">View campus map '+icon("arrow")+'</button><button class="button ghost full" id="editPlan">Edit activities</button>'+(state.mode==="mobile"?'<button class="button orange full" id="phoneCode">Show code for campus kiosk</button>':'<button class="button orange full" id="sendPhone">Transfer to my phone</button>')+'</div></section>');
  document.getElementById("scheduleMap").onclick=function(){setScreen("map")};
  document.getElementById("editPlan").onclick=function(){setScreen(state.mode==="kiosk"?"kiosk-builder":"new-visitor")};
- document.getElementById("sendPhone").onclick=function(){setScreen("transfer")};
+ var sendPhone=document.getElementById("sendPhone");if(sendPhone)sendPhone.onclick=function(){setScreen("transfer")};var phoneCode=document.getElementById("phoneCode");if(phoneCode)phoneCode.onclick=function(){setScreen("phone-code")};
 }
 function map(){
  var target=state.routeTarget||"your next activity";
@@ -300,6 +302,21 @@ function kioskBuilder(){
  document.querySelectorAll("[data-remove]").forEach(function(b){b.onclick=function(){state.selected=state.selected.filter(function(x){return x!==b.dataset.remove});render()}});
  document.getElementById("kioskCreate").onclick=function(){if(!state.selected.length){alert("Choose at least one activity to build your schedule.");return}state.showDropdown=false;setScreen("schedule")};
 }
+function phoneCode(){
+ state.code="482913";
+ shell('<section class="page"><div class="eyebrow">PHONE → CAMPUS KIOSK</div><h1>Your itinerary code.</h1><p class="lede">At the campus kiosk, choose “Use a schedule from my phone” and enter this code.</p><div class="transfer-box"><div><div class="code-label">ENTER THIS CODE AT THE KIOSK</div><div class="transfer-code">'+state.code+'</div><div class="meta-line">Valid for this prototype demonstration</div></div><div class="qr-placeholder" style="display:grid;place-items:center;color:var(--blue);font-size:38px;font-weight:900" aria-hidden="true">↗</div></div><div class="card blue" style="margin-top:16px"><div class="card-kicker">NO CAMERA REQUIRED</div><h2>Type the code on the kiosk.</h2><p>Your itinerary can be transferred without scanning a QR code.</p></div><div class="action-row"><button class="button ghost full" id="backToPlan">Back to my itinerary</button></div><div class="footer-note">Demonstration only: the code is fixed and does not connect to a live booking system.</div></section>');
+ document.getElementById("backToPlan").onclick=goBack;
+}
+function phoneImport(){
+ shell('<section class="page"><div class="eyebrow">BRING YOUR PHONE PLAN TO THE KIOSK</div><h1>Enter your itinerary code.</h1><p class="lede">On your phone, open your Open Day plan and choose “Show code for campus kiosk”.</p><div class="card blue"><div class="card-kicker">QUICK TRANSFER</div><h2>One short code. No scanning.</h2><p>Enter the six digits displayed on your phone to load the example itinerary here.</p></div><div class="form-card"><label class="field-label" for="importCode">6-DIGIT ITINERARY CODE</label><input class="field" id="importCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter code" aria-label="Six digit itinerary code"><div class="action-row"><button class="button orange full" id="importButton">Load my itinerary '+icon("arrow")+'</button></div><div class="footer-note">For this prototype, use the example code shown on the phone screen: 482913.</div></div></section>');
+ var codeInput=document.getElementById("importCode");
+ codeInput.addEventListener("input",function(){codeInput.value=codeInput.value.replace(/\D/g,"").slice(0,6)});
+ document.getElementById("importButton").onclick=function(){
+  if(codeInput.value==="482913"){
+   state.code="482913";state.selected=["ux","accom"];state.stack=[];state.routeTarget="SODA";setScreen("schedule");
+  }else{alert("That code was not recognised. Check the six digits on your phone and try again.")}
+ };
+}
 function render(){
  document.getElementById("kioskMode").setAttribute("aria-pressed",state.mode==="kiosk"?"true":"false");
  document.getElementById("mobileMode").setAttribute("aria-pressed",state.mode==="mobile"?"true":"false");
@@ -313,6 +330,8 @@ function render(){
   case "schedule":schedule();break;
   case "map":map();break;
   case "transfer":transfer();break;
+  case "phone-code":phoneCode();break;
+  case "phone-import":phoneImport();break;
   default:kioskHome();
  }
 }
